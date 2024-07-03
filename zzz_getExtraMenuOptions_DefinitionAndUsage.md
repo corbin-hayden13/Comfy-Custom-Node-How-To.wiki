@@ -2,7 +2,7 @@
 From `litegraph.core` it seems this can be called in two places, on `LGraphCanvas.prototype.getCanvasMenuOptions()` and `LGraphCanvas.prototype.getNodeMenuOptions(node)`
 
 ### Canvas Menu Options Call
-The following code block comes from `litegraph.core.LGraphCanvas.prototype.getCanvasMenuOptions = function()` and defines the `options` variable passed to `node.getExtraMenuOptions(node, options)`.
+The following code block comes from `litegraph.core.LGraphCanvas.prototype.getCanvasMenuOptions = function()` and defines the `options` variable passed to `node.getExtraMenuOptions(node, options)`.  The context for `this` is the node.
 
 ```javascript
 if (this.getMenuOptions) {
@@ -25,9 +25,10 @@ if (this.getMenuOptions) {
 ```
 
 ### Node Menu Options Call
+The following code block comes from `litegraph.core.LGraphCanvas.prototype.getNodeMenuOptions = function(node)` and defines the `options` variable passed to `node.getExtraMenuOptions(node, options)`.  I do not know what the context for `this` is.
 
 ```javascript
-        if (node.getMenuOptions) {
+if (node.getMenuOptions) {
   options = node.getMenuOptions(this);
 } else {
   options = [
