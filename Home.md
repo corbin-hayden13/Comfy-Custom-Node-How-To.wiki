@@ -1,3 +1,6 @@
+# My fork
+Most of what was written here is from [chrisgoringe](https://github.com/chrisgoringe) and their amazing and informative [custom node wiki](https://github.com/chrisgoringe/Comfy-Custom-Node-How-To/wiki).  I created this to track and contribute my own knowledge based off my own experience developing custom ComfyUI nodes.
+
 # Comfy Custom Node How-To
 An unofficial, practical, collaborative Q&A to getting started developing custom nodes for ComfyUI
 
