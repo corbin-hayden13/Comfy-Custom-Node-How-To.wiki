@@ -25,3 +25,66 @@ if (this.getMenuOptions) {
 ```
 
 ### Node Menu Options Call
+
+```javascript
+        if (node.getMenuOptions) {
+  options = node.getMenuOptions(this);
+} else {
+  options = [
+      {
+          content: "Inputs",
+          has_submenu: true,
+          disabled: true,
+          callback: LGraphCanvas.showMenuNodeOptionalInputs
+      },
+      {
+          content: "Outputs",
+          has_submenu: true,
+          disabled: true,
+          callback: LGraphCanvas.showMenuNodeOptionalOutputs
+      },
+      null,
+      {
+          content: "Properties",
+          has_submenu: true,
+          callback: LGraphCanvas.onShowMenuNodeProperties
+      },
+      {
+          content: "Properties Panel",
+          callback: function(item, options, e, menu, node) { LGraphCanvas.active_canvas.showShowNodePanel(node) }
+      },
+      null,
+      {
+          content: "Title",
+          callback: LGraphCanvas.onShowPropertyEditor
+      },
+      {
+          content: "Mode",
+          has_submenu: true,
+          callback: LGraphCanvas.onMenuNodeMode
+      }];
+  if(node.resizable !== false){
+      options.push({
+          content: "Resize", callback: LGraphCanvas.onMenuResizeNode
+      });
+  }
+  options.push(
+      {
+          content: "Collapse",
+          callback: LGraphCanvas.onMenuNodeCollapse
+      },
+      { content: "Pin", callback: LGraphCanvas.onMenuNodePin },
+      {
+          content: "Colors",
+          has_submenu: true,
+          callback: LGraphCanvas.onMenuNodeColors
+      },
+      {
+          content: "Shapes",
+          has_submenu: true,
+          callback: LGraphCanvas.onMenuNodeShapes
+      },
+      null
+  );
+}
+```
