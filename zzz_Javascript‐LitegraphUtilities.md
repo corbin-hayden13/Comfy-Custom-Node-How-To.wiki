@@ -1,5 +1,6 @@
 ## Default LitreGraph Utilities
 
+#### Node Callbacks
 `litegraph.core` defines the following node callbacks:
 
 ```javascript
